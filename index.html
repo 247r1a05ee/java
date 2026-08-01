@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration</title>
+</head>
+<body>
+    <form id="registrationForm" onsubmit="return validateform()">
+        <label for="name">Name</label><br>
+        <input type="text" id="name"required><br>
+        <label for="email">Email</label><br>
+        <input type="email" id="email" required><br>
+        <label for="phone">Phone</label><br>
+        <input type="tel" id="phone" required pattern="[0-9]{10}"><br>
+        <label for="event">Select Event</label><br>
+        <select id="event" required>
+            <option value=" ">---Select---</option>
+            <option value="workshop">Workshop</option>
+            <option value="seminar">Seminar</option>
+        </select>
+        <br>
+        <button type="submit">Register</button>
+    </form>
+    <script>
+        function validateform(){
+            const phone=document.getElementById("phone").values;
+            if(!/^\d{10}$/.test(phone)){
+                alert("Invalid phone number");
+                return false;
+            }
+            alert("Registration successfull");
+            return true;
+        }
+    </script>
+</body>
+</html>
